@@ -39,8 +39,15 @@ Quien escribe `!voto 2` o el nombre de la app en el chat del directo suma un vot
 - Una persona, un voto por canal.
 - En pantalla: total por app y desglose por canal (web, YouTube).
 - Abre el viernes después de la demo, cierra el domingo en directo y el lunes arranca la ganadora.
+- En la web, una persona se reconoce por una marca en su navegador, y cada red (wifi o datos) puede sumar como máximo 5 votos. Así las familias pueden votar y nadie llena la urna con un programa. No se guardan datos personales.
+
+## De dónde salen las candidatas
+1. **La gente propone** con un formulario externo (Google Forms o Tally) enlazado desde "Cómo participar": qué problema quiere resolver, para quién es y un nombre o alias opcional.
+2. **Alfo elige 3 o 4** el viernes después de la demo, entre las más pedidas o las más claras, y las pone en `datos/votacion.json` en vivo.
+3. **La comunidad vota** el fin de semana y el lunes arranca la ganadora.
 
 ## Más adelante (no entra esta semana)
+- Formulario "Propón una app" dentro de la web, con las propuestas visibles para todos.
 - Votos desde Twitch (`!voto`) y Discord (`/votar` o reacciones).
 - Galería con las apps ya publicadas.
 - Diario público de cada directo.
@@ -52,6 +59,6 @@ Quien escribe `!voto 2` o el nombre de la app en el chat del directo suma un vot
 - El domingo la votación se hace con la web y el chat de YouTube, y el resultado en OBS coincide con la suma de los dos.
 - Ninguna persona logra votar dos veces en el mismo canal.
 
-## Por decidir en la arquitectura
-- Dónde se guardan los votos.
-- Cómo se leen los mensajes del chat de YouTube. Necesita una clave que se configura fuera de cámara.
+## Decisiones de arquitectura
+- Los votos se guardan en Upstash Redis, conectado desde Vercel.
+- **Por decidir:** cómo se leen los mensajes del chat de YouTube. Necesita una clave que se configura fuera de cámara.
