@@ -74,9 +74,9 @@
         <!-- La tarjeta destacada: fondo coral-soft y botón principal. -->
         <div class="participa__tarjeta participa__tarjeta--destacada">
           <h3 class="participa__subtitulo t-body">¿Qué app construimos después? Proponla</h3>
-          <p class="participa__texto t-body">Cuéntanos qué problema quieres resolver y para quién. Cada viernes elegimos algunas ideas para la votación.</p>
-          <!-- js/canal.js pone aquí el enlace al formulario de datos/canal.json; si no es válido, el botón queda oculto. -->
-          <a class="boton-principal participa__boton t-body" href="#" target="_blank" rel="noopener" data-enlace-propuestas hidden>Propón una app<span class="solo-lector"> (formulario de Google, se abre en otra pestaña)</span></a>
+          <p class="participa__texto t-body" data-texto-propuestas>Cuéntanos qué problema quieres resolver y para quién. Cada viernes elegimos algunas ideas para la votación.</p>
+          <!-- js/canal.js pone aquí el enlace al formulario de datos/canal.json; si no es válido, el botón queda oculto y el texto invita a contar la idea en el chat. -->
+          <a class="boton-principal participa__boton t-body" href="#" target="_blank" rel="noopener" data-enlace-propuestas hidden>Enviar mi idea<span class="solo-lector"> (formulario de Google, se abre en otra pestaña)</span></a>
         </div>
 
         <div class="participa__tarjeta">
@@ -88,11 +88,11 @@
       <!-- Línea de tiempo de la semana: en fila desde 960 px, en lista en celular. -->
       <div class="participa__semana">
         <h3 class="participa__subtitulo t-body">Cómo funciona la semana</h3>
-        <ol class="participa__pasos t-body">
-          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">1</span><span>La comunidad vota qué app construimos.</span></li>
-          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">2</span><span>La construimos en vivo con IA, paso a paso.</span></li>
-          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">3</span><span>La publicamos: cualquiera la puede usar y copiar.</span></li>
-          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">4</span><span>Y vuelves a votar la siguiente.</span></li>
+        <ol class="participa__pasos t-body" role="list">
+          <li class="participa__paso" role="listitem"><span class="participa__numero t-label">1</span><span>La comunidad vota qué app construimos.</span></li>
+          <li class="participa__paso" role="listitem"><span class="participa__numero t-label">2</span><span>La construimos en vivo con IA, paso a paso.</span></li>
+          <li class="participa__paso" role="listitem"><span class="participa__numero t-label">3</span><span>La publicamos: cualquiera la puede usar y copiar.</span></li>
+          <li class="participa__paso" role="listitem"><span class="participa__numero t-label">4</span><span>Y vuelves a votar la siguiente.</span></li>
         </ol>
       </div>
     </section>

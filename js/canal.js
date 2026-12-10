@@ -6,6 +6,7 @@
   "use strict";
 
   var HORARIO_PENDIENTE = "Pronto anunciamos el horario.";
+  var PROPUESTAS_PENDIENTES = "Pronto abriremos las propuestas. Mientras tanto, cuéntanos tu idea en el chat del directo.";
   var DOMINIOS = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"];
 
   // Solo enlaces https de YouTube: así nadie pulsa un enlace roto o ajeno.
@@ -47,6 +48,7 @@
   var horario = document.getElementById("participa-horario");
   var botones = document.querySelectorAll("[data-enlace-youtube]");
   var botonesPropuestas = document.querySelectorAll("[data-enlace-propuestas]");
+  var textoPropuestas = document.querySelector("[data-texto-propuestas]");
 
   function ponerEnlace(lista, enlace) {
     Array.prototype.forEach.call(lista, function (boton) {
@@ -61,7 +63,10 @@
     if (horario) horario.textContent = textoHorario || HORARIO_PENDIENTE; // textContent: nunca se interpreta como HTML
 
     ponerEnlace(botones, enlaceYoutube(canal && canal.youtube));
-    ponerEnlace(botonesPropuestas, enlacePropuestas(canal && canal.propuestas));
+    var formulario = enlacePropuestas(canal && canal.propuestas);
+    ponerEnlace(botonesPropuestas, formulario);
+    // Sin formulario, la tarjeta destacada no se queda sin acción: invita a usar el chat.
+    if (!formulario && textoPropuestas) textoPropuestas.textContent = PROPUESTAS_PENDIENTES;
   }
 
   fetch("datos/canal.json", { headers: { Accept: "application/json" } })

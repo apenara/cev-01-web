@@ -610,9 +610,6 @@ body {
     align-items: center;
     column-gap: var(--space-6);
     row-gap: var(--space-1);
-  }
-
-  .votacion__candidata {
     padding: var(--space-3) var(--space-4);
   }
 
