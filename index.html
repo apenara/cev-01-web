@@ -19,5 +19,21 @@
     <!-- TODO: enlace del canal de YouTube -->
     <a class="boton-principal t-body" href="#">Míralo en YouTube</a>
   </main>
+
+  <section class="semana" aria-labelledby="semana-titulo">
+    <h2 id="semana-titulo" class="semana__titulo t-title">La app de la semana</h2>
+    <div class="semana__panel">
+      <!-- js/semana.js rellena este panel con datos/semana.json y los issues de GitHub. -->
+      <p class="semana__estado t-body" id="semana-estado" role="status">Cargando el avance…</p>
+      <div class="semana__contenido" id="semana-contenido" hidden>
+        <p class="semana__app t-title" id="semana-app"></p>
+        <p class="semana__dia t-label" id="semana-dia"></p>
+        <p class="semana__cuenta t-body" id="semana-cuenta"></p>
+        <ul class="semana__lista" id="semana-lista"></ul>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/semana.js" defer></script>
 </body>
 </html>

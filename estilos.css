@@ -16,8 +16,10 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
+  flex-direction: column; /* portada arriba, secciones debajo */
   align-items: center;
   justify-content: center;
+  gap: var(--space-12);
   padding: var(--space-8) var(--space-6);
   background: var(--surface);
   color: var(--ink);
@@ -79,6 +81,120 @@ body {
   outline-offset: var(--space-1);
 }
 
+/* La app de la semana: panel surface-raised con radius-lg (pantalla "Desarrollo" del brand book). */
+.semana {
+  width: 100%;
+  max-width: calc(var(--space-12) * 12); /* mismo ancho que la portada */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.semana__titulo {
+  margin: 0;
+  color: var(--ink);
+}
+
+.semana__panel {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  text-align: left;
+}
+
+.semana__estado {
+  margin: 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.semana__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.semana__contenido[hidden] {
+  display: none;
+}
+
+.semana__app,
+.semana__dia,
+.semana__cuenta {
+  margin: 0;
+}
+
+.semana__app {
+  color: var(--ink);
+}
+
+.semana__dia {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+.semana__cuenta {
+  color: var(--ink-muted);
+}
+
+.semana__lista {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.semana__funcion {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+/* Terminada: texto turquesa-strong; la marca ✓ en relleno turquesa con texto on-color. */
+.semana__funcion--lista {
+  color: var(--turquesa-strong);
+  border-color: var(--turquesa);
+}
+
+.semana__marca {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+}
+
+.semana__funcion--lista .semana__marca {
+  background: var(--turquesa);
+  border-color: var(--turquesa);
+  color: var(--on-color);
+}
+
+/* Texto solo para lectores de pantalla. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Desde tableta: el título pasa de display-l a display-xl. */
 @media (min-width: 768px) {
   .portada__titulo {
@@ -91,5 +207,9 @@ body {
 
   .portada {
     gap: var(--space-8);
+  }
+
+  .semana__panel {
+    padding: var(--space-8);
   }
 }
