@@ -187,6 +187,35 @@ body {
   display: none;
 }
 
+/* Botón secundario: solo borde coral, para no competir con el botón principal. */
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-12); /* 48px, igual que el botón principal */
+  padding: var(--space-3) var(--space-8);
+  border: 1px solid var(--coral);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--coral-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton-secundario:hover {
+  border-color: var(--coral-strong);
+}
+
+.boton-secundario:focus-visible {
+  outline: var(--space-1) solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+/* Sin enlace válido al formulario, el botón no se muestra (display de .boton-secundario ganaría a [hidden]). */
+.boton-secundario[hidden] {
+  display: none;
+}
+
 /* Cómo participar: mismo panel que "La app de la semana". Sin sol ni rojo: aquí solo se explica. */
 .participa {
   width: 100%;
@@ -248,6 +277,10 @@ body {
 .participa__boton {
   align-self: center;
   margin-top: 0;
+}
+
+.participa__propuestas {
+  align-self: flex-start;
 }
 
 /* Vota la próxima app: pantalla "Votación" del brand book.

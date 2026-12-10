@@ -1,6 +1,7 @@
 /* Cómo participar.
-   Lee datos/canal.json y pinta el horario del directo y el enlace al canal de YouTube.
-   Si el enlace no es de YouTube (o está vacío), los botones se quedan ocultos. */
+   Lee datos/canal.json y pinta el horario del directo, el enlace al canal de YouTube
+   y el enlace al formulario para proponer apps.
+   Si un enlace no es del sitio esperado (o está vacío), su botón se queda oculto. */
 (function () {
   "use strict";
 
@@ -21,30 +22,46 @@
     }
   }
 
+  // Solo formularios https conocidos: Google Forms (docs.google.com/forms/… o forms.gle) o Tally.
+  function enlacePropuestas(texto) {
+    if (typeof texto !== "string" || texto.trim() === "") return "";
+    try {
+      var url = new URL(texto.trim());
+      if (url.protocol !== "https:") return "";
+      if (url.username || url.password) return ""; // nada de usuario:clave@ en el enlace
+      var host = url.hostname.toLowerCase();
+      if (host === "docs.google.com") return url.pathname.indexOf("/forms/") === 0 ? url.href : "";
+      if (host === "forms.gle" || host === "tally.so") return url.href;
+      return "";
+    } catch (e) {
+      return "";
+    }
+  }
+
   // Para probar la validación con node, sin navegador.
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { enlaceYoutube: enlaceYoutube };
+    module.exports = { enlaceYoutube: enlaceYoutube, enlacePropuestas: enlacePropuestas };
   }
   if (typeof document === "undefined") return;
 
   var horario = document.getElementById("participa-horario");
   var botones = document.querySelectorAll("[data-enlace-youtube]");
+  var botonesPropuestas = document.querySelectorAll("[data-enlace-propuestas]");
+
+  function ponerEnlace(lista, enlace) {
+    Array.prototype.forEach.call(lista, function (boton) {
+      boton.href = enlace || "#";
+      boton.hidden = !enlace;
+    });
+  }
 
   function pintar(canal) {
     var textoHorario = canal && typeof canal.horario === "string" ? canal.horario.trim() : "";
     // Mientras carga, el párrafo queda vacío; solo si falla o viene vacío sale el mensaje amable.
     if (horario) horario.textContent = textoHorario || HORARIO_PENDIENTE; // textContent: nunca se interpreta como HTML
 
-    var enlace = enlaceYoutube(canal && canal.youtube);
-    Array.prototype.forEach.call(botones, function (boton) {
-      if (enlace) {
-        boton.href = enlace;
-        boton.hidden = false;
-      } else {
-        boton.href = "#";
-        boton.hidden = true;
-      }
-    });
+    ponerEnlace(botones, enlaceYoutube(canal && canal.youtube));
+    ponerEnlace(botonesPropuestas, enlacePropuestas(canal && canal.propuestas));
   }
 
   fetch("datos/canal.json", { headers: { Accept: "application/json" } })
