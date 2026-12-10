@@ -15,16 +15,19 @@ Se construye en vivo: textos en español neutro, tuteo, sin jerga. Nunca muestre
 Decisiones previas del PRD: `~/codigoenvivo/semilla-prd-web.md`.
 
 ## Estado del proyecto
-Ya hay PRD y metodología: lee `docs/PRD.md`, `docs/METODOLOGIA.md`, `DIARIO.md` y los issues de `apenara/cev-01-web` (5 funciones, 0 de 5 al 10 dic 2026). Al abrir esta carpeta corre `/directo`: toca el **flujo de construcción**. Votos en Upstash Redis (pendiente de configurar fuera de cámara); proyecto de Vercel aún sin conectar (nombre previsto `cev-01-web`).
+Lee `docs/PRD.md`, `docs/METODOLOGIA.md`, `DIARIO.md` y los issues de `apenara/cev-01-web`. Al 10 dic 2026: **3 de 5** (#2, #3 y #4 cerradas; #1 solo espera el logo definitivo; #5, votos de YouTube, pendiente). Al abrir esta carpeta corre `/directo`: toca el **flujo de construcción**.
+
+- **Publicada** en https://codigoenvivo.app (redirige a `www`) y en `cev-01-web.vercel.app`. Proyecto de Vercel `cev-01-web`, enlazado a GitHub: cada push a `main` publica en producción.
+- **Votos:** Upstash Redis (`cev01-votos`), conectado al proyecto. Variables `KV_REST_API_URL`, `KV_REST_API_TOKEN` y `HUELLA_SECRETO` (secreto del HMAC de la huella de red) en los tres ambientes. En local están en `.env.local` (ignorado); se baja con `vercel env pull .env.local --yes` redirigiendo la salida a un archivo. Nunca imprimas valores.
+- **Datos que se cambian sin tocar código:** `datos/semana.json` (app, fechas de directo, zona), `datos/canal.json` (YouTube, horario y formulario de propuestas) y `datos/votacion.json` (candidatas y fechas de apertura y cierre).
+- **Vista previa local:** `VOTACION_FORZAR_ABIERTA=1 vercel dev --listen 127.0.0.1:3000` en segundo plano, con la salida a un archivo. En modo prueba los votos van a la votación `<id>-prueba`, aparte de la real. Se limpian con `node scripts/borrar-votos-prueba.mjs`. El modo prueba se ignora en producción.
+- **OBS** muestra la vista previa con `vistaUrl: "http://127.0.0.1:3000/?v=2"` en `~/codigoenvivo/overlay/config.json`; el `?v=2` evitó una copia vieja guardada. Para una página solo estática existe `~/codigoenvivo/overlay/vista-sin-cache.py`.
+- **En vivo, comandos de Vercel:** siempre con la salida a un archivo del scratchpad, y solo se muestran líneas filtradas, porque pueden incluir el email de la cuenta.
 
 ## Historia: cómo arrancó (ya hecho)
 Este es el **primer proyecto del canal**: la web de Código en Vivo + el sistema de votación multicanal (web y YouTube).
 
-Estado (9 dic 2026): todavía no hay `docs/PRD.md`, ni commits, ni repo en GitHub. Solo existen la marca (`docs/marca/`) y la portada "Próximamente" (`index.html`).
-
-Conexiones comprobadas (9 dic 2026): GitHub (`gh`, cuenta `apenara`, puede crear repos e issues) y Vercel (CLI y conexión directa, plan Hobby). En vivo, no consultes los datos de la cuenta de Vercel: la respuesta muestra el email.
-
-Vista previa prevista: local en `http://localhost:3000` (ventana de Chrome capturada por OBS) mientras se construye; enlaces de Vercel por cada push; el viernes, publicar en codigoenvivo.app. Dónde se guardan los votos se decide en la arquitectura del lunes. Probado: `python3 -m http.server 3000 --bind 127.0.0.1` en segundo plano funciona (sin recarga automática, hay que pulsar Cmd+R); `npx live-server` quedó bloqueado por permisos.
+Conexiones comprobadas: GitHub (`gh`, cuenta `apenara`) y Vercel (CLI, plan Hobby). En vivo, no consultes los datos de la cuenta de Vercel: la respuesta muestra el email. `npx live-server` quedó bloqueado por permisos; `python3 -m http.server` sirve copias que el navegador guarda (por eso existe `vista-sin-cache.py`).
 
 El primer directo siguió el **flujo del lunes**:
 1. Escena "primera persona": Alfo presenta la app y el problema en una frase.

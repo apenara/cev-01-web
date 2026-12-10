@@ -20,3 +20,31 @@
 **Costo de la IA hoy:** USD 1,45 (unos COP 4.600).
 
 **La apuesta del chat:** abierta. ¿Cuánto costará la IA de toda la semana?
+
+## Día 0, segunda parte · Primeras funciones y web publicada · jueves 10 de diciembre de 2026
+
+**Qué logramos**
+- **La app de la semana (#2):** la web muestra qué se construye, en qué día vamos (hora de Bogotá) y qué funciones están listas, leyéndolas directo de GitHub.
+- **Cómo participar (#3):** horario tentativo, cómo funciona la semana, cómo votar y el botón al canal de YouTube.
+- **Votar en la web (#4):** barras amarillas, un voto por persona (marca en el navegador) y máximo 5 votos por red, sin guardar datos personales. Los votos viven en Upstash Redis.
+- **Propón una app:** formulario de Google enlazado desde la web. El PRD ya explica de dónde salen las candidatas: la gente propone, Alfo elige 3 o 4 el viernes y la comunidad vota.
+- **Rediseño:** la página aprovecha el ancho de la pantalla. En computadora pasó de 2.734 a 1.558 px de alto.
+- **La portada (#1)** ya usa la marca y el enlace real de YouTube. Solo le falta el logo definitivo.
+- **¡La web está en el aire!** codigoenvivo.app, publicada con Vercel.
+- Avance: **3 de 5**.
+
+**Qué falló**
+- La vista previa mostraba una copia vieja de la página porque el navegador la tenía guardada. Lo arreglamos con un servidor que pide no guardar copias.
+- El conteo de días contaba fines de semana y terminaba antes de la publicación. Ahora usa las fechas reales de directo.
+- La página prometía "vota aquí" antes de que existiera la votación. El probador lo vio y lo cambiamos a "muy pronto".
+- Los textos de dos botones quedaron intercambiados. El probador lo vio y se corrigió.
+
+**Qué sigue mañana (viernes 11, Día 1 de 4)**
+- **Votos del chat de YouTube (#5):** crear la clave de YouTube fuera de cámara y hacer que `!voto N` sume a la misma urna.
+- Que la escena "La votación" de OBS lea el resultado de la web.
+- Logo definitivo para cerrar la #1.
+- Definir con el chat la hora del directo.
+
+**Costo de la IA hoy:** USD 24,06 (unos COP 77.000). **En la semana:** USD 44,96 (unos COP 143.900).
+
+**Pregunta para el chat:** ¿a qué hora te queda mejor el directo?
