@@ -1,0 +1,60 @@
+/* Cómo participar.
+   Lee datos/canal.json y pinta el horario del directo y el enlace al canal de YouTube.
+   Si el enlace no es de YouTube (o está vacío), los botones se quedan ocultos. */
+(function () {
+  "use strict";
+
+  var HORARIO_PENDIENTE = "Pronto anunciamos el horario.";
+  var DOMINIOS = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"];
+
+  // Solo enlaces https de YouTube: así nadie pulsa un enlace roto o ajeno.
+  function enlaceYoutube(texto) {
+    if (typeof texto !== "string" || texto.trim() === "") return "";
+    try {
+      var url = new URL(texto.trim());
+      if (url.protocol !== "https:") return "";
+      if (url.username || url.password) return ""; // nada de usuario:clave@ en el enlace
+      if (DOMINIOS.indexOf(url.hostname.toLowerCase()) === -1) return "";
+      return url.href;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  // Para probar la validación con node, sin navegador.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { enlaceYoutube: enlaceYoutube };
+  }
+  if (typeof document === "undefined") return;
+
+  var horario = document.getElementById("participa-horario");
+  var botones = document.querySelectorAll("[data-enlace-youtube]");
+
+  function pintar(canal) {
+    var textoHorario = canal && typeof canal.horario === "string" ? canal.horario.trim() : "";
+    // Mientras carga, el párrafo queda vacío; solo si falla o viene vacío sale el mensaje amable.
+    if (horario) horario.textContent = textoHorario || HORARIO_PENDIENTE; // textContent: nunca se interpreta como HTML
+
+    var enlace = enlaceYoutube(canal && canal.youtube);
+    Array.prototype.forEach.call(botones, function (boton) {
+      if (enlace) {
+        boton.href = enlace;
+        boton.hidden = false;
+      } else {
+        boton.href = "#";
+        boton.hidden = true;
+      }
+    });
+  }
+
+  fetch("datos/canal.json", { headers: { Accept: "application/json" } })
+    .then(function (respuesta) {
+      if (!respuesta.ok) throw new Error("Respuesta " + respuesta.status + " de datos/canal.json");
+      return respuesta.json();
+    })
+    .then(pintar)
+    .catch(function (error) {
+      console.warn("Cómo participar:", error);
+      pintar(null); // mensaje amable y botones ocultos
+    });
+})();

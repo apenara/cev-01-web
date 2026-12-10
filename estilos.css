@@ -182,6 +182,74 @@ body {
   color: var(--on-color);
 }
 
+/* Sin enlace válido al canal, el botón no se muestra (display de .boton-principal ganaría a [hidden]). */
+.boton-principal[hidden] {
+  display: none;
+}
+
+/* Cómo participar: mismo panel que "La app de la semana". Sin sol ni rojo: aquí solo se explica. */
+.participa {
+  width: 100%;
+  max-width: calc(var(--space-12) * 12); /* mismo ancho que la portada */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.participa__titulo {
+  margin: 0;
+  color: var(--ink);
+}
+
+.participa__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  text-align: left;
+}
+
+.participa__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.participa__subtitulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.participa__texto {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.participa__pasos {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+}
+
+.participa__comando {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.participa__boton {
+  align-self: center;
+  margin-top: 0;
+}
+
 /* Texto solo para lectores de pantalla. */
 .solo-lector {
   position: absolute;
@@ -209,7 +277,8 @@ body {
     gap: var(--space-8);
   }
 
-  .semana__panel {
+  .semana__panel,
+  .participa__panel {
     padding: var(--space-8);
   }
 }

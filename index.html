@@ -16,8 +16,8 @@
     <h1 class="portada__titulo t-display-l">Código en Vivo</h1>
     <p class="portada__eslogan t-title">Una semana. Una app. Código libre.</p>
     <p class="portada__frase t-body">Cada semana la comunidad elige una app y la construimos en vivo con IA, para publicarla funcionando el viernes.</p>
-    <!-- TODO: enlace del canal de YouTube -->
-    <a class="boton-principal t-body" href="#">Míralo en YouTube</a>
+    <!-- js/canal.js pone el enlace de datos/canal.json y muestra el botón solo si es de YouTube. -->
+    <a class="boton-principal t-body" href="#" rel="noopener" data-enlace-youtube hidden>Míralo en YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
   </main>
 
   <section class="semana" aria-labelledby="semana-titulo">
@@ -34,6 +34,35 @@
     </div>
   </section>
 
+  <section class="participa" aria-labelledby="participa-titulo">
+    <h2 id="participa-titulo" class="participa__titulo t-title">Cómo participar</h2>
+    <div class="participa__panel">
+      <div class="participa__bloque">
+        <h3 class="participa__subtitulo t-body">Cuándo es el directo</h3>
+        <!-- js/canal.js pone aquí el horario de datos/canal.json. -->
+        <p class="participa__texto t-body" id="participa-horario" aria-live="polite"></p>
+      </div>
+
+      <div class="participa__bloque">
+        <h3 class="participa__subtitulo t-body">Cómo funciona la semana</h3>
+        <ol class="participa__pasos t-body">
+          <li>La comunidad vota qué app construimos.</li>
+          <li>La construimos en vivo con IA, paso a paso.</li>
+          <li>La publicamos: cualquiera la puede usar y copiar.</li>
+          <li>Y vuelves a votar la siguiente.</li>
+        </ol>
+      </div>
+
+      <div class="participa__bloque">
+        <h3 class="participa__subtitulo t-body">Cómo votar</h3>
+        <p class="participa__texto t-body">Muy pronto podrás votar aquí en la web o escribiendo <code class="participa__comando t-code">!voto</code> y el número de la app en el chat del directo de YouTube. Una persona, un voto.</p>
+      </div>
+
+      <a class="boton-principal participa__boton t-body" href="#" rel="noopener" data-enlace-youtube hidden>Ir al canal de YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
+    </div>
+  </section>
+
   <script src="js/semana.js" defer></script>
+  <script src="js/canal.js" defer></script>
 </body>
 </html>
