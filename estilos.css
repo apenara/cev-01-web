@@ -15,20 +15,31 @@ body {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column; /* portada arriba, secciones debajo */
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-12);
   padding: var(--space-8) var(--space-6);
   background: var(--surface);
   color: var(--ink);
-  text-align: center;
+  text-align: center; /* en celular todo centrado; desde 960 px, a la izquierda */
+}
+
+/* Contenedor general: hasta 1120 px de ancho, centrado, con los bloques separados por space-12. */
+.pagina {
+  width: 100%;
+  max-width: calc(var(--space-8) * 35); /* 1120px */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Inicio: portada y "La app de la semana". En celular, una debajo de la otra. */
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
 }
 
 .portada {
   width: 100%;
-  max-width: calc(var(--space-12) * 12); /* 576px: cómodo de leer */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -55,6 +66,18 @@ body {
 
 .portada__frase {
   color: var(--ink-muted);
+}
+
+/* Los dos botones de la portada en fila; si no caben (celular), bajan a la siguiente línea. */
+.portada__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.portada__botones .boton-principal {
+  margin-top: 0;
 }
 
 /* Botón principal: relleno coral, texto on-color (nunca blanco). */
@@ -84,7 +107,6 @@ body {
 /* La app de la semana: panel surface-raised con radius-lg (pantalla "Desarrollo" del brand book). */
 .semana {
   width: 100%;
-  max-width: calc(var(--space-12) * 12); /* mismo ancho que la portada */
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -219,7 +241,6 @@ body {
 /* Cómo participar: mismo panel que "La app de la semana". Sin sol ni rojo: aquí solo se explica. */
 .participa {
   width: 100%;
-  max-width: calc(var(--space-12) * 12); /* mismo ancho que la portada */
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -230,20 +251,31 @@ body {
   color: var(--ink);
 }
 
-.participa__panel {
+/* Tres tarjetas surface-raised con radius-md; en celular, apiladas. */
+.participa__tarjetas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.participa__tarjeta {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  align-items: flex-start;
+  gap: var(--space-3);
   padding: var(--space-6);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--surface-raised);
   text-align: left;
 }
 
-.participa__bloque {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+/* La tarjeta destacada (propuestas): fondo coral-soft con texto ink; su botón es el principal. */
+.participa__tarjeta--destacada {
+  background: var(--coral-soft);
+}
+
+.participa__tarjeta--destacada .participa__texto {
+  color: var(--ink);
 }
 
 .participa__subtitulo {
@@ -258,15 +290,6 @@ body {
   color: var(--ink-muted);
 }
 
-.participa__pasos {
-  margin: 0;
-  padding-left: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  color: var(--ink-muted);
-}
-
 .participa__comando {
   padding: 0 var(--space-1);
   border-radius: var(--radius-sm);
@@ -274,20 +297,56 @@ body {
   color: var(--ink);
 }
 
+/* El botón de cada tarjeta queda abajo, aunque los textos tengan distinto largo. */
 .participa__boton {
-  align-self: center;
-  margin-top: 0;
+  margin-top: auto;
 }
 
-.participa__propuestas {
-  align-self: flex-start;
+/* Cómo funciona la semana: franja surface-raised (radius-lg) con los cuatro pasos. */
+.participa__semana {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  text-align: left;
+}
+
+.participa__pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--ink-muted);
+}
+
+.participa__paso {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Número del paso: píldora con borde coral y número en coral-strong (coral como texto va en -strong). */
+.participa__numero {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--coral);
+  color: var(--coral-strong);
 }
 
 /* Vota la próxima app: pantalla "Votación" del brand book.
    Es la ÚNICA sección que usa sol (barras radius-pill en sol sobre sol-soft); texto sobre sol en on-color. */
 .votacion {
   width: 100%;
-  max-width: calc(var(--space-12) * 12); /* mismo ancho que la portada */
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -503,13 +562,132 @@ body {
   }
 
   .semana__panel,
-  .votacion__panel,
-  .participa__panel {
+  .votacion__panel {
     padding: var(--space-8);
   }
 
   .votacion__boton {
     width: auto;
     align-self: flex-start;
+  }
+}
+
+/* Desde 960 px: más ancho, menos alto. Portada y app de la semana lado a lado,
+   candidatas en fila y "Cómo participar" en tres tarjetas con la línea de tiempo debajo. */
+@media (min-width: 960px) {
+  body {
+    padding: var(--space-8);
+    text-align: left;
+  }
+
+  .inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .portada {
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .portada__logo {
+    margin: var(--space-3) 0; /* espacio libre arriba y abajo, mayor que el punto rojo */
+  }
+
+  .portada__botones {
+    justify-content: flex-start;
+  }
+
+  /* Candidata en fila: nombre y desglose a la izquierda, barra sol larga en medio, Votar a la derecha. */
+  .votacion__candidata {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cabecera barra boton"
+      "etiqueta barra boton"
+      "desglose barra boton";
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+  }
+
+  .votacion__candidata {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .votacion__lista {
+    gap: var(--space-2);
+  }
+
+  /* Paneles algo más compactos en escritorio para que la página no se alargue. */
+  .semana__panel,
+  .votacion__panel {
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .semana__funcion {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .votacion__cabecera { grid-area: cabecera; }
+  .votacion__ganadora { grid-area: etiqueta; justify-self: start; }
+  .votacion__barra    { grid-area: barra; }
+  .votacion__desglose { grid-area: desglose; }
+
+  .votacion__boton {
+    grid-area: boton;
+    align-self: center;
+  }
+
+  .participa__tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .participa__semana {
+    padding: var(--space-4) var(--space-8) var(--space-6);
+  }
+
+  /* Título de la votación y etiqueta de la semana en la misma línea; el resto, a lo ancho. */
+  .votacion__contenido {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+  }
+
+  .votacion__contenido[hidden] {
+    display: none;
+  }
+
+  .votacion__contenido > :not(.votacion__titulo):not(.votacion__semana) {
+    grid-column: 1 / -1;
+  }
+
+  .votacion__semana {
+    justify-self: start;
+  }
+
+  /* Línea de tiempo: los cuatro pasos en fila, unidos por una línea fina en color line. */
+  .participa__pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .participa__paso {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .participa__paso:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--space-3) - 1px); /* a media altura del número */
+    left: calc(var(--space-6) + var(--space-2));
+    right: calc(var(--space-2) - var(--space-6));
+    border-top: 2px solid var(--line);
   }
 }

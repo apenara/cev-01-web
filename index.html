@@ -11,80 +11,92 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <main class="portada">
-    <img class="portada__logo" src="docs/marca/logo.svg" alt="" width="96" height="84">
-    <h1 class="portada__titulo t-display-l">Código en Vivo</h1>
-    <p class="portada__eslogan t-title">Una semana. Una app. Código libre.</p>
-    <p class="portada__frase t-body">Cada semana la comunidad elige una app y la construimos en vivo con IA, para publicarla funcionando el viernes.</p>
-    <!-- js/canal.js pone el enlace de datos/canal.json y muestra el botón solo si es de YouTube. -->
-    <a class="boton-principal t-body" href="#" rel="noopener" data-enlace-youtube hidden>Míralo en YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
-  </main>
-
-  <section class="semana" aria-labelledby="semana-titulo">
-    <h2 id="semana-titulo" class="semana__titulo t-title">La app de la semana</h2>
-    <div class="semana__panel">
-      <!-- js/semana.js rellena este panel con datos/semana.json y los issues de GitHub. -->
-      <p class="semana__estado t-body" id="semana-estado" role="status">Cargando el avance…</p>
-      <div class="semana__contenido" id="semana-contenido" hidden>
-        <p class="semana__app t-title" id="semana-app"></p>
-        <p class="semana__dia t-label" id="semana-dia"></p>
-        <p class="semana__cuenta t-body" id="semana-cuenta"></p>
-        <ul class="semana__lista" id="semana-lista"></ul>
+  <main class="pagina">
+    <!-- Inicio: portada y "La app de la semana" lado a lado desde 960 px; en celular, una debajo de la otra. -->
+    <div class="inicio">
+      <div class="portada">
+        <img class="portada__logo" src="docs/marca/logo.svg" alt="" width="96" height="84">
+        <h1 class="portada__titulo t-display-l">Código en Vivo</h1>
+        <p class="portada__eslogan t-title">Una semana. Una app. Código libre.</p>
+        <p class="portada__frase t-body">Cada semana la comunidad elige una app y la construimos en vivo con IA, para publicarla funcionando el viernes.</p>
+        <div class="portada__botones">
+          <!-- js/canal.js pone el enlace de datos/canal.json y muestra el botón solo si es de YouTube. -->
+          <a class="boton-principal t-body" href="#" rel="noopener" data-enlace-youtube hidden>Míralo en YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
+          <!-- js/canal.js pone aquí el enlace al formulario; si no es válido, el botón queda oculto. -->
+          <a class="boton-secundario t-body" href="#" target="_blank" rel="noopener" data-enlace-propuestas hidden>Propón una app<span class="solo-lector"> (formulario de Google, se abre en otra pestaña)</span></a>
+        </div>
       </div>
+
+      <section class="semana" aria-labelledby="semana-titulo">
+        <h2 id="semana-titulo" class="semana__titulo t-title">La app de la semana</h2>
+        <div class="semana__panel">
+          <!-- js/semana.js rellena este panel con datos/semana.json y los issues de GitHub. -->
+          <p class="semana__estado t-body" id="semana-estado" role="status">Cargando el avance…</p>
+          <div class="semana__contenido" id="semana-contenido" hidden>
+            <p class="semana__app t-title" id="semana-app"></p>
+            <p class="semana__dia t-label" id="semana-dia"></p>
+            <p class="semana__cuenta t-body" id="semana-cuenta"></p>
+            <ul class="semana__lista" id="semana-lista"></ul>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <!-- Vota la próxima app: la única sección con amarillo sol (regla de marca: sol solo para votaciones). -->
-  <section class="votacion" aria-labelledby="votacion-encabezado">
-    <h2 id="votacion-encabezado" class="votacion__encabezado t-title">Vota la próxima app</h2>
-    <div class="votacion__panel">
-      <!-- js/votacion.js rellena este panel con /api/votacion y manda los votos a /api/votar. -->
-      <p class="votacion__estado t-body" id="votacion-estado" role="status">Cargando la votación…</p>
-      <div class="votacion__contenido" id="votacion-contenido" hidden>
-        <p class="votacion__titulo t-title" id="votacion-titulo"></p>
-        <p class="votacion__semana t-label" id="votacion-semana"></p>
-        <p class="votacion__prueba t-label" id="votacion-prueba" hidden>Modo prueba</p>
-        <p class="votacion__aviso t-body" id="votacion-aviso" aria-live="polite"></p>
-        <ol class="votacion__lista" id="votacion-lista"></ol>
-        <p class="votacion__total t-body" id="votacion-total"></p>
+    <!-- Vota la próxima app: la única sección con amarillo sol (regla de marca: sol solo para votaciones). -->
+    <section class="votacion" aria-labelledby="votacion-encabezado">
+      <h2 id="votacion-encabezado" class="votacion__encabezado t-title">Vota la próxima app</h2>
+      <div class="votacion__panel">
+        <!-- js/votacion.js rellena este panel con /api/votacion y manda los votos a /api/votar. -->
+        <p class="votacion__estado t-body" id="votacion-estado" role="status">Cargando la votación…</p>
+        <div class="votacion__contenido" id="votacion-contenido" hidden>
+          <p class="votacion__titulo t-title" id="votacion-titulo"></p>
+          <p class="votacion__semana t-label" id="votacion-semana"></p>
+          <p class="votacion__prueba t-label" id="votacion-prueba" hidden>Modo prueba</p>
+          <p class="votacion__aviso t-body" id="votacion-aviso" aria-live="polite"></p>
+          <ol class="votacion__lista" id="votacion-lista"></ol>
+          <p class="votacion__total t-body" id="votacion-total"></p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="participa" aria-labelledby="participa-titulo">
-    <h2 id="participa-titulo" class="participa__titulo t-title">Cómo participar</h2>
-    <div class="participa__panel">
-      <div class="participa__bloque">
-        <h3 class="participa__subtitulo t-body">Cuándo es el directo</h3>
-        <!-- js/canal.js pone aquí el horario de datos/canal.json. -->
-        <p class="participa__texto t-body" id="participa-horario" aria-live="polite"></p>
+    <section class="participa" aria-labelledby="participa-titulo">
+      <h2 id="participa-titulo" class="participa__titulo t-title">Cómo participar</h2>
+
+      <!-- Tres tarjetas lado a lado desde 960 px; en celular, apiladas. -->
+      <div class="participa__tarjetas">
+        <div class="participa__tarjeta">
+          <h3 class="participa__subtitulo t-body">Cuándo es el directo</h3>
+          <!-- js/canal.js pone aquí el horario de datos/canal.json. -->
+          <p class="participa__texto t-body" id="participa-horario" aria-live="polite"></p>
+          <a class="boton-secundario participa__boton t-body" href="#" rel="noopener" data-enlace-youtube hidden>Ir al canal de YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
+        </div>
+
+        <!-- La tarjeta destacada: fondo coral-soft y botón principal. -->
+        <div class="participa__tarjeta participa__tarjeta--destacada">
+          <h3 class="participa__subtitulo t-body">¿Qué app construimos después? Proponla</h3>
+          <p class="participa__texto t-body">Cuéntanos qué problema quieres resolver y para quién. Cada viernes elegimos algunas ideas para la votación.</p>
+          <!-- js/canal.js pone aquí el enlace al formulario de datos/canal.json; si no es válido, el botón queda oculto. -->
+          <a class="boton-principal participa__boton t-body" href="#" target="_blank" rel="noopener" data-enlace-propuestas hidden>Propón una app<span class="solo-lector"> (formulario de Google, se abre en otra pestaña)</span></a>
+        </div>
+
+        <div class="participa__tarjeta">
+          <h3 class="participa__subtitulo t-body">Cómo votar</h3>
+          <p class="participa__texto t-body">Vota aquí en la web cuando la votación esté abierta, o escribe <code class="participa__comando t-code">!voto</code> y el número de la app en el chat del directo de YouTube. Una persona, un voto.</p>
+        </div>
       </div>
 
-      <div class="participa__bloque">
+      <!-- Línea de tiempo de la semana: en fila desde 960 px, en lista en celular. -->
+      <div class="participa__semana">
         <h3 class="participa__subtitulo t-body">Cómo funciona la semana</h3>
         <ol class="participa__pasos t-body">
-          <li>La comunidad vota qué app construimos.</li>
-          <li>La construimos en vivo con IA, paso a paso.</li>
-          <li>La publicamos: cualquiera la puede usar y copiar.</li>
-          <li>Y vuelves a votar la siguiente.</li>
+          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">1</span><span>La comunidad vota qué app construimos.</span></li>
+          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">2</span><span>La construimos en vivo con IA, paso a paso.</span></li>
+          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">3</span><span>La publicamos: cualquiera la puede usar y copiar.</span></li>
+          <li class="participa__paso"><span class="participa__numero t-label" aria-hidden="true">4</span><span>Y vuelves a votar la siguiente.</span></li>
         </ol>
       </div>
-
-      <div class="participa__bloque">
-        <h3 class="participa__subtitulo t-body">¿Tienes una idea de app?</h3>
-        <p class="participa__texto t-body">Cuéntanos qué problema quieres resolver y para quién. Cada viernes elegimos algunas ideas para la votación.</p>
-        <!-- js/canal.js pone aquí el enlace al formulario de datos/canal.json; si no es válido, el botón queda oculto. -->
-        <a class="boton-secundario participa__propuestas t-body" href="#" rel="noopener" data-enlace-propuestas hidden>Propón una app<span class="solo-lector"> (formulario de Google)</span></a>
-      </div>
-
-      <div class="participa__bloque">
-        <h3 class="participa__subtitulo t-body">Cómo votar</h3>
-        <p class="participa__texto t-body">Vota aquí en la web cuando la votación esté abierta, o escribe <code class="participa__comando t-code">!voto</code> y el número de la app en el chat del directo de YouTube. Una persona, un voto.</p>
-      </div>
-
-      <a class="boton-principal participa__boton t-body" href="#" rel="noopener" data-enlace-youtube hidden>Ir al canal de YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <script src="js/semana.js" defer></script>
   <script src="js/votacion.js" defer></script>
