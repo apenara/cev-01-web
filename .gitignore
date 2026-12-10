@@ -1,3 +1,6 @@
 .DS_Store
 .env
 .env.*
+.vercel
+.env*
+node_modules

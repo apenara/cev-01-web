@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20",
+  "titulo": "¿Qué app construimos la próxima semana?",
+  "semana": "Semana del 21 de diciembre",
+  "abre": "2026-12-18T20:00:00-05:00",
+  "cierra": "2026-12-20T21:00:00-05:00",
+  "candidatos": [
+    { "nombre": "Recetario con lo que hay en la nevera", "claves": ["recetas", "ingredientes", "fotos", "compras"] },
+    { "nombre": "Presupuesto familiar", "claves": ["gastos", "metas", "alertas", "gráficas"] },
+    { "nombre": "Mapa de huecos del barrio", "claves": ["mapa", "reportes", "fotos", "vecinos"] }
+  ]
+}

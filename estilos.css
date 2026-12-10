@@ -250,6 +250,198 @@ body {
   margin-top: 0;
 }
 
+/* Vota la próxima app: pantalla "Votación" del brand book.
+   Es la ÚNICA sección que usa sol (barras radius-pill en sol sobre sol-soft); texto sobre sol en on-color. */
+.votacion {
+  width: 100%;
+  max-width: calc(var(--space-12) * 12); /* mismo ancho que la portada */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.votacion__encabezado {
+  margin: 0;
+  color: var(--ink);
+}
+
+.votacion__panel {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  text-align: left;
+}
+
+.votacion__estado {
+  margin: 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.votacion__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.votacion__contenido[hidden] {
+  display: none;
+}
+
+.votacion__titulo,
+.votacion__semana,
+.votacion__prueba,
+.votacion__aviso,
+.votacion__total {
+  margin: 0;
+}
+
+.votacion__titulo {
+  color: var(--ink);
+}
+
+.votacion__semana {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+/* Solo aparece al probar en local (VOTACION_FORZAR_ABIERTA=1). Discreta: sin sol ni rojo. */
+.votacion__prueba {
+  color: var(--ink-muted);
+}
+
+.votacion__prueba[hidden] {
+  display: none;
+}
+
+.votacion__aviso {
+  color: var(--ink-muted);
+}
+
+.votacion__aviso--fuerte {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.votacion__lista {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.votacion__candidata {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+/* Ganadora al cerrar: borde sol y etiqueta sol con texto on-color. */
+.votacion__candidata--ganadora {
+  border-color: var(--sol);
+}
+
+.votacion__cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* El número es el mismo que se escribe en el chat: !voto 1, !voto 2… */
+.votacion__numero {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+.votacion__nombre {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.votacion__votos {
+  flex: none;
+  color: var(--ink);
+}
+
+.votacion__ganadora {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--sol);
+  color: var(--on-color);
+}
+
+.votacion__ganadora[hidden] {
+  display: none;
+}
+
+.votacion__barra {
+  height: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--sol-soft);
+  overflow: hidden;
+}
+
+.votacion__relleno {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--sol);
+  transition: width 0.4s ease;
+}
+
+.votacion__desglose {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.votacion__total {
+  margin-top: var(--space-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Botón Votar: el mismo botón principal coral, como <button>. */
+.votacion__boton {
+  margin-top: 0;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+.votacion__boton[hidden] {
+  display: none;
+}
+
+.votacion__boton:disabled,
+.votacion__boton:disabled:hover {
+  background: var(--line);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .votacion__relleno {
+    transition: none;
+  }
+}
+
 /* Texto solo para lectores de pantalla. */
 .solo-lector {
   position: absolute;
@@ -278,7 +470,13 @@ body {
   }
 
   .semana__panel,
+  .votacion__panel,
   .participa__panel {
     padding: var(--space-8);
+  }
+
+  .votacion__boton {
+    width: auto;
+    align-self: flex-start;
   }
 }

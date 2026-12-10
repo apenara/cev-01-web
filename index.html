@@ -34,6 +34,23 @@
     </div>
   </section>
 
+  <!-- Vota la próxima app: la única sección con amarillo sol (regla de marca: sol solo para votaciones). -->
+  <section class="votacion" aria-labelledby="votacion-encabezado">
+    <h2 id="votacion-encabezado" class="votacion__encabezado t-title">Vota la próxima app</h2>
+    <div class="votacion__panel">
+      <!-- js/votacion.js rellena este panel con /api/votacion y manda los votos a /api/votar. -->
+      <p class="votacion__estado t-body" id="votacion-estado" role="status">Cargando la votación…</p>
+      <div class="votacion__contenido" id="votacion-contenido" hidden>
+        <p class="votacion__titulo t-title" id="votacion-titulo"></p>
+        <p class="votacion__semana t-label" id="votacion-semana"></p>
+        <p class="votacion__prueba t-label" id="votacion-prueba" hidden>Modo prueba</p>
+        <p class="votacion__aviso t-body" id="votacion-aviso" aria-live="polite"></p>
+        <ol class="votacion__lista" id="votacion-lista"></ol>
+        <p class="votacion__total t-body" id="votacion-total"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="participa" aria-labelledby="participa-titulo">
     <h2 id="participa-titulo" class="participa__titulo t-title">Cómo participar</h2>
     <div class="participa__panel">
@@ -55,7 +72,7 @@
 
       <div class="participa__bloque">
         <h3 class="participa__subtitulo t-body">Cómo votar</h3>
-        <p class="participa__texto t-body">Muy pronto podrás votar aquí en la web o escribiendo <code class="participa__comando t-code">!voto</code> y el número de la app en el chat del directo de YouTube. Una persona, un voto.</p>
+        <p class="participa__texto t-body">Vota aquí en la web cuando la votación esté abierta, o escribe <code class="participa__comando t-code">!voto</code> y el número de la app en el chat del directo de YouTube. Una persona, un voto.</p>
       </div>
 
       <a class="boton-principal participa__boton t-body" href="#" rel="noopener" data-enlace-youtube hidden>Ir al canal de YouTube<span class="solo-lector"> (canal de Código en Vivo)</span></a>
@@ -63,6 +80,7 @@
   </section>
 
   <script src="js/semana.js" defer></script>
+  <script src="js/votacion.js" defer></script>
   <script src="js/canal.js" defer></script>
 </body>
 </html>
