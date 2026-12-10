@@ -4,84 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Código en Vivo</title>
-  <meta name="description" content="Un lugar donde la comunidad sigue la app semanal y vota.">
+  <meta name="description" content="Una semana. Una app. Código libre. Cada semana la comunidad elige una app y la construimos en vivo con IA, para publicarla funcionando el viernes.">
   <meta name="theme-color" content="#141B2D">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <style>
-    :root {
-      --surface: #141B2D;
-      --raised: #1F2A44;
-      --line: #33405F;
-      --ink: #FFF8F0;
-      --muted: #B9C0CF;
-      --coral: #FF7A68;
-      --tq: #3DD6C8;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px;
-      background: var(--surface);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-size: 18px;
-      line-height: 1.5;
-      text-align: center;
-    }
-    main {
-      width: 100%;
-      max-width: 520px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-    .logo { width: 88px; height: auto; }
-    h1 {
-      margin: 0;
-      font-size: 2.25rem;
-      line-height: 1.15;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    p { margin: 0; color: var(--muted); }
-    .aviso {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      padding: 10px 20px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--raised);
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .aviso::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--tq);
-    }
-    @media (min-width: 640px) {
-      h1 { font-size: 3rem; }
-      .logo { width: 112px; }
-      body { font-size: 20px; }
-    }
-  </style>
+  <link rel="icon" href="docs/marca/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs/marca/tokens.css">
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <main>
-    <img class="logo" src="logo.svg" alt="" width="64" height="56">
-    <h1>Código en Vivo</h1>
-    <p>Un lugar donde la comunidad sigue la app semanal y vota</p>
-    <span class="aviso">Próximamente</span>
+  <main class="portada">
+    <img class="portada__logo" src="docs/marca/logo.svg" alt="" width="96" height="84">
+    <h1 class="portada__titulo t-display-l">Código en Vivo</h1>
+    <p class="portada__eslogan t-title">Una semana. Una app. Código libre.</p>
+    <p class="portada__frase t-body">Cada semana la comunidad elige una app y la construimos en vivo con IA, para publicarla funcionando el viernes.</p>
+    <!-- TODO: enlace del canal de YouTube -->
+    <a class="boton-principal t-body" href="#">Míralo en YouTube</a>
   </main>
 </body>
 </html>

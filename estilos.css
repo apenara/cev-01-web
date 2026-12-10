@@ -1,0 +1,95 @@
+/* Código en Vivo — estilos propios de la web.
+   Solo usa variables y clases de docs/marca/tokens.css: nada de colores ni tamaños inventados. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+}
+
+.portada {
+  width: 100%;
+  max-width: calc(var(--space-12) * 12); /* 576px: cómodo de leer */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Logo: sin cambiarle color ni girarlo, con espacio libre alrededor (más que la altura del punto rojo). */
+.portada__logo {
+  display: block;
+  width: calc(var(--space-12) * 2); /* 96px, muy por encima del mínimo de 24px */
+  height: auto;
+  margin: var(--space-6);
+}
+
+.portada__titulo,
+.portada__eslogan,
+.portada__frase {
+  margin: 0;
+}
+
+.portada__eslogan {
+  color: var(--ink);
+}
+
+.portada__frase {
+  color: var(--ink-muted);
+}
+
+/* Botón principal: relleno coral, texto on-color (nunca blanco). */
+.boton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-12); /* 48px: fácil de tocar en el celular */
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--coral);
+  color: var(--on-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton-principal:hover {
+  background: var(--coral-strong);
+}
+
+.boton-principal:focus-visible {
+  outline: var(--space-1) solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+/* Desde tableta: el título pasa de display-l a display-xl. */
+@media (min-width: 768px) {
+  .portada__titulo {
+    /* Copia de .t-display-xl en docs/marca/tokens.css (64px / 68px).
+       tokens.css no ofrece estos tamaños como variables y CSS no puede aplicar una clase,
+       así que si cambia .t-display-xl hay que cambiarlo también aquí. */
+    font-size: 64px;
+    line-height: 68px;
+  }
+
+  .portada {
+    gap: var(--space-8);
+  }
+}
