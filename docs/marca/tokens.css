@@ -1,0 +1,60 @@
+/* Código en Vivo — generado desde tokens.json (no editar a mano) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap');
+:root {
+  --surface: #141B2D;
+  --surface-raised: #1F2A44;
+  --line: #33405F;
+  --ink: #FFF8F0;
+  --ink-muted: #B9C0CF;
+  --coral: #FF7A68;
+  --coral-strong: #FF9C8E;
+  --coral-soft: #4A2622;
+  --turquesa: #3DD6C8;
+  --turquesa-strong: #6BE3D7;
+  --sol: #FFD36E;
+  --sol-soft: #3D3214;
+  --agente-revisor: #8098FF;
+  --en-vivo: #FF5A5F;
+  --on-color: #141B2D;
+  --focus-ring: var(--coral-strong);
+  --font-display: "Nunito", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+/* Tema claro (redes y miniaturas): añade class="claro" al <html>. El oscuro es el predeterminado. */
+.claro {
+  --surface: #FFF8F0;
+  --surface-raised: #FFFFFF;
+  --line: #EADFD2;
+  --ink: #1F2A44;
+  --ink-muted: #5B6478;
+  --coral: #FF6B57;
+  --coral-strong: #B83A28;
+  --coral-soft: #FFE3DD;
+  --turquesa: #2EC4B6;
+  --turquesa-strong: #0B6E66;
+  --sol: #FFC94D;
+  --sol-soft: #FFF1CC;
+  --agente-revisor: #4C6FFF;
+  --en-vivo: #E5383B;
+  --on-color: #1F2A44;
+  --focus-ring: var(--coral-strong);
+}
+.t-display-xl { font-family: var(--font-display); font-size: 64px; line-height: 68px; font-weight: 800; }
+.t-display-l { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: 800; }
+.t-title { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 700; }
+.t-body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.t-body-s { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 600; }
+.t-code { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 500; }
